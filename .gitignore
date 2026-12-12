@@ -2,6 +2,7 @@ node_modules/
 dist/
 .npm/
 qa-*.png
+/portfolio-review/
 
 # Keep project planning and source documents local/private.
 /docs/

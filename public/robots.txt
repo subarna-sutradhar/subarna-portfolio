@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://subarna-sutradhar.github.io/subarna-portfolio/sitemap.xml
