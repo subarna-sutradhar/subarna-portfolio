@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.npm/
+qa-*.png
+
+# Keep project planning and source documents local/private.
+/docs/
+/AGENTS.md
