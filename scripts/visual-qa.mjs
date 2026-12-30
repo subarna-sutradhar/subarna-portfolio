@@ -5,7 +5,7 @@ const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
 })
 const baseUrl = process.env.QA_URL ?? 'http://127.0.0.1:5174/'
-const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
+const page = await browser.newPage({ colorScheme: 'dark', viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
 const consoleErrors = []
 const failedRequests = []
 const notFoundResponses = []
@@ -36,7 +36,7 @@ const projectTabs = page.getByRole('tab')
 const projectCount = await projectTabs.count()
 await projectTabs.nth(projectCount - 1).click()
 const scribeVisible = await page.getByText('A more natural way to ask a document a question.').isVisible()
-const projectCaptions = ['Natural-language query', 'Reporting logic', 'Workflow modernisation', 'Software asset management', 'Document assistant']
+const projectCaptions = ['Natural-language query', 'Reporting logic', 'Workflow modernisation', 'Software asset management', 'Pricing & Shipping', 'Document assistant']
 const projectVisuals = []
 for (let index = 0; index < projectCount; index += 1) {
   await projectTabs.nth(index).click()
