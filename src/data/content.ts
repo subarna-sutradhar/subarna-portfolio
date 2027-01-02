@@ -1,53 +1,127 @@
 export type Project = {
-  number: string
-  label: string
+  slug: string
+  legacy?: string
   title: string
-  text: string
+  type: 'Personal' | 'Enterprise'
+  context: string
+  summary: string
   tags: string[]
-  accent: 'lavender' | 'mint' | 'blue' | 'peach'
-  tabId?: string
-} & ({
-  story: {
-    subtitle: string
-    category: string
-    year: string
-    question: string
-    explanation: string
-    example: string
-    actions: { label: string; href: string }[]
-  }
-} | {
   problem: string
   contribution: string
   approach: string
-  outcome: string
-})
+  result: string
+  showcase?: {
+    image: string
+    alt: string
+    demo: string
+    source: string
+    action: string
+  }
+}
 
 export const projects: Project[] = [
-  { number: '01', label: 'Enterprise AI', title: 'AI-Powered ITSM Analytics', text: 'A natural-language interface for exploring ServiceNow ITSM Tickets, designed around clear prompts, grounded SQL and useful patterns in the work.', tags: ['LLM APIs', 'Python', 'SQL'], accent: 'lavender', problem: 'Data from ServiceNow ITSM Tickets was useful but difficult to explore quickly through conventional analysis.', contribution: 'Built the classification and query experience around JSON inputs, LLM prompts, grouped results and a natural-language-to-SQL flow.', approach: 'Combined prompt design, Python processing and SQL execution while keeping the work grounded in a defined analytical purpose.', outcome: 'Made recurring patterns in ticket themes, effort and volume easier to inspect without exposing internal data or claiming autonomous agents.' },
-  { number: '02', label: 'Sustainability data', title: 'Turning complex reporting logic into reliable systems.', text: 'Extended dbt and Snowflake models for business-unit-specific ESG and CSRD calculations, with reconciliation and regression testing built into the workflow.', tags: ['dbt', 'Snowflake', 'Validation'], accent: 'mint', problem: 'Annual sustainability reporting required complex business-unit rules, shared factors and source reconciliation.', contribution: 'Translated approved Excel logic into SQL and dbt models covering energy, emissions, baselines, PPA coverage and applicable sources.', approach: 'Isolated Snowflake test workflows, investigated source discrepancies, reconciled components against Excel and validated changes through regression testing and stakeholder review.', outcome: 'Created a more maintainable and testable calculation workflow while keeping proprietary formulas and data private.' },
-  { number: '03', label: 'Workflow modernisation', title: 'Replacing legacy workflows with maintainable Python.', text: 'Migrated supply-chain workflows from SAS to Python while validating transformations, outputs and PostgreSQL table operations against existing business logic.', tags: ['Python', 'Pandas', 'PostgreSQL'], accent: 'blue', problem: 'Legacy SAS workflows needed a maintainable implementation without losing established business logic.', contribution: 'Converted transformations and table operations into Python using Pandas, NumPy and SQL.', approach: 'Compared business rules, transformations, outputs and PostgreSQL updates throughout the migration.', outcome: 'Moved the workflow toward a clearer Python implementation with behavior checked against the existing process.' },
-  { number: '04', label: 'Product systems', title: 'A clearer view of software assets.', text: 'Contributed to a Streamlit dashboard product family that brings together source systems, daily orchestration and transformed data for product and system views.', tags: ['Streamlit', 'Dagster', 'dbt'], accent: 'peach', problem: 'Software asset information was spread across source systems and a legacy asset-management experience.', contribution: 'Focused on vCenter and RVTools Excel inputs, GitLab-to-Snowflake RAW/STAGE flows and Streamlit product and system views.', approach: 'Worked within Dagster scheduling and dbt transformation patterns to bring source data into a more coherent dashboard experience.', outcome: 'Helped shape a clearer product family for exploring asset data while keeping internal network details, screenshots and client information private.' },
   {
-    number: '05',
-    tabId: 'project-tab-logicforge',
-    label: 'LogicForge AI',
-    title: 'LogicForge AI',
-    text: 'I built LogicForge AI to compare calculations before and after a migration, trace discrepancies to specific business rules and distinguish approved changes from unintended regressions.',
-    tags: ['Business rules', 'Regression testing', 'Data reconciliation', 'Dependency mapping'],
-    accent: 'blue',
-    story: {
-      category: 'Personal project',
-      year: '2026',
-      subtitle: 'Business Rule Migration & Verification',
-      question: 'When I moved spreadsheet calculations into data models, I had to answer a question every time the numbers changed. Did the business approve a new rule, or did the migration introduce a bug?',
-      explanation: 'I built LogicForge AI to make that investigation easier. Reviewers can compare original and migrated values side by side, inspect the rule behind a discrepancy and follow its dependencies to see which other calculations it affects.',
-      example: 'LogicForge flags the change as a regression and points the reviewer to the shipping rule.',
-      actions: [
-        { label: 'Try live demo', href: 'https://subarna-sutradhar.github.io/logicforge-ai/' },
-        { label: 'View on GitHub', href: 'https://github.com/subarna-sutradhar/logicforge-ai' },
-      ],
+    slug: 'exceptionos',
+    title: 'ExceptionOS',
+    type: 'Personal',
+    context: 'Incident recovery · 2027',
+    summary: 'A console for investigating uncertain refunds. Follow the evidence from a lost payment acknowledgement to a verified recovery.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'MCP'],
+    problem: 'A payment provider processes a refund, but the confirmation never arrives. The order still says pending. How can a support team resolve the mismatch without paying twice?',
+    contribution: 'I built a local incident simulator with independent workers for the ledger, orders and policy. The 3D view lets you inspect the evidence each worker collected, then replay a decision one event at a time.',
+    approach: 'The verifier checks the amount, currency, payment and reference against a receipt. A separate policy check controls which corrections can run. When proof is missing, the case waits. After a correction the system reads the records again.',
+    result: 'Across 60 synthetic rules-based trials, both worker configurations made the correct decision in all 30 of their cases. Each verified 21 completions and held or blocked the other nine. The audit found no duplicate effects. These results cover the local test scenarios only.',
+    showcase: {
+      image: './assets/exceptionos.png',
+      alt: 'ExceptionOS showing ledger, orders and policy workers investigating a simulated refund',
+      demo: 'https://subarna-sutradhar.github.io/exceptionos/',
+      source: 'https://github.com/subarna-sutradhar/exceptionos',
+      action: 'Recorded replay',
     },
   },
-  { number: '06', tabId: 'project-tab-4', label: 'Personal project · Scribe', title: 'A more natural way to ask a document a question.', text: 'A RAG-based PDF Q&A assistant built as a personal experiment with LangChain, Mistral, Ollama and Chainlit. A focused exploration of retrieval and useful answers.', tags: ['RAG', 'LangChain', 'Chainlit'], accent: 'lavender', problem: 'Long PDF documents can make it difficult to locate a specific answer and understand the relevant context.', contribution: 'Built a personal RAG-based assistant that accepts documents and supports question answering through a conversational interface.', approach: 'Explored document retrieval, embeddings and local model interaction using LangChain, Mistral, Ollama and Chainlit.', outcome: 'Created a focused learning project for understanding how retrieval can make document exploration more natural. It is a personal experiment, not an enterprise deployment.' },
+  {
+    slug: 'logicforge',
+    legacy: 'logicforge',
+    title: 'LogicForge AI',
+    type: 'Personal',
+    context: 'Rule verification · 2026',
+    summary: 'A tool for tracing changes in spreadsheet calculations back to the rules that caused them, separating approved changes from bugs.',
+    tags: ['TypeScript', 'React', 'Python', 'Regression testing'],
+    problem: 'When a spreadsheet becomes software, one order can contain an approved policy change and a broken calculation. A difference in the final total doesn’t tell a reviewer which rule to fix.',
+    contribution: 'I built a comparison workspace that puts the original calculation, policy target and migrated value side by side. A dependency graph connects each discrepancy to the inputs and rules behind it.',
+    approach: 'In the synthetic shipping example, express delivery drops from 15 to zero while a regional fee rises from 4 to 6. Only the regional fee has an approved change. The reviewer can restore the shipping rule and run verification again.',
+    result: 'In the seeded example of 1,250 orders, repairing the shipping rule clears 236 regressions while keeping 233 intentional changes. Reviewers can export the results for inspection.',
+    showcase: {
+      image: './assets/logicforge.png',
+      alt: 'LogicForge AI migration overview with rule dependencies and a breakdown of verification results',
+      demo: 'https://subarna-sutradhar.github.io/logicforge-ai/',
+      source: 'https://github.com/subarna-sutradhar/logicforge-ai',
+      action: 'Try demo',
+    },
+  },
+  {
+    slug: 'itsm',
+    legacy: '0',
+    title: 'AI-Powered ITSM Analytics',
+    type: 'Enterprise',
+    context: 'ServiceNow ticket analysis',
+    summary: 'A natural-language interface for exploring recurring themes, effort and volume across ServiceNow ITSM tickets.',
+    tags: ['LLM APIs', 'Prompt engineering', 'Python', 'SQL'],
+    problem: 'Monthly ticket descriptions held clues about recurring support work. Comparing those patterns over time meant making sense of free text and structured records together.',
+    contribution: 'I built a classification workflow and a chatbot that turns natural-language questions into SQL queries and executes them against the ticket data.',
+    approach: 'I passed ticket descriptions as JSON to an LLM API, using system and user prompts to classify them. I grouped the results to analyse effort and ticket volume over time.',
+    result: 'The team could review recurring themes and investigate changes in effort and volume by asking questions in plain language.',
+  },
+  {
+    slug: 'esg',
+    legacy: '1',
+    title: 'ESG & CSRD automation',
+    type: 'Enterprise',
+    context: 'Sustainability reporting',
+    summary: 'Moving annual energy and emissions calculations from spreadsheets into tested data models.',
+    tags: ['dbt', 'Snowflake', 'SQL', 'Reconciliation'],
+    problem: 'Each business unit had its own baseline, energy mix and applicable sources. A correct total could still hide a discrepancy in one component.',
+    contribution: 'I extended existing dbt and Snowflake models for annual reporting, translating spreadsheet logic for energy consumption, Scope 2 emissions and renewable energy coverage into SQL.',
+    approach: 'I tested changes in isolation, traced upstream dependencies and reconciled individual components against Excel. I investigated discrepancies with stakeholders and ran regression checks before review.',
+    result: 'The team gained a repeatable way to calculate and check business-unit figures while retaining the distinctions between reporting rules.',
+  },
+  {
+    slug: 'supply-chain',
+    legacy: '2',
+    title: 'Supply-chain migration',
+    type: 'Enterprise',
+    context: 'SAS to Python',
+    summary: 'Rebuilding legacy SAS workflows in Python while preserving business logic and database behaviour.',
+    tags: ['Python', 'Pandas', 'NumPy', 'PostgreSQL'],
+    problem: 'Legacy supply-chain workflows needed to move off SAS without changing the transformations or the tables used downstream.',
+    contribution: 'I converted SAS processing steps into Python and SQL, including the logic for creating and updating PostgreSQL tables.',
+    approach: 'I compared the business rules, intermediate transformations and final outputs against the existing process and checked how each run changed the destination tables.',
+    result: 'The migrated workflows gave the team a Python implementation with outputs and database operations checked against the legacy process.',
+  },
+  {
+    slug: 'assets',
+    legacy: '3',
+    title: 'Software asset dashboard',
+    type: 'Enterprise',
+    context: 'Data integration & reporting',
+    summary: 'Connecting daily data pipelines to product and system views in a Streamlit dashboard.',
+    tags: ['Streamlit', 'Dagster', 'Snowflake', 'dbt'],
+    problem: 'Software asset information was scattered across multiple sources. A replacement for a legacy tool needed to present that information consistently at both product and system level.',
+    contribution: 'I worked on the ingestion of vCenter and RVTools exports and contributed to Streamlit views for product families, products and systems.',
+    approach: 'I worked with a daily Dagster schedule and a pipeline that moved Excel exports through GitLab into raw and staging layers in Snowflake. dbt models prepared the data for the dashboard.',
+    result: 'The dashboard brought daily source updates together so users could move from a product family to the individual systems behind it.',
+  },
+  {
+    slug: 'scribe',
+    legacy: '4',
+    title: 'Scribe',
+    type: 'Personal',
+    context: 'Document Q&A · 2024',
+    summary: 'A conversational PDF assistant that retrieves relevant passages before answering a question.',
+    tags: ['RAG', 'LangChain', 'Mistral', 'Ollama', 'Chainlit'],
+    problem: 'A keyword search can miss the right paragraph when a reader uses different language from the author.',
+    contribution: 'I built a personal PDF assistant to explore retrieval-augmented generation with a local language model.',
+    approach: 'LangChain handles retrieval using embeddings and semantic search. Relevant passages provide context to Mistral through Ollama, with Chainlit providing the conversation interface.',
+    result: 'The experiment gave me a way to ask questions across a long document and examine how the retrieved context shaped the response.',
+  },
 ]

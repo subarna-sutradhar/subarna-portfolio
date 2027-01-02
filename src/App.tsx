@@ -1,26 +1,77 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, BrainCircuit, Check, ChevronDown, ExternalLink, Mail, Menu, Moon, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowDown, MapPin } from 'lucide-react'
+import Header from './components/Header'
+import Sculpture from './components/Sculpture'
+import { Resume, Socials } from './components/Links'
 import Work from './Work'
+import Profile from './Profile'
 
-function Header({ dark, menuOpen, setDark, setMenuOpen }: { dark: boolean; menuOpen: boolean; setDark: (value: boolean) => void; setMenuOpen: (value: boolean) => void }) {
-  const closeMenu = () => setMenuOpen(false)
-  return <header className="site-header"><a className="wordmark" href="#top" aria-label="Subarna Sutradhar home">SS<span>.</span></a><nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Primary navigation"><a href="#work" onClick={closeMenu}>Work</a><a href="#approach" onClick={closeMenu}>Approach</a><a href="#about" onClick={closeMenu}>About</a><a href="#credentials" onClick={closeMenu}>Credentials</a><a href="#contact" onClick={closeMenu}>Contact</a></nav><div className="header-actions"><button className="theme-toggle" type="button" onClick={() => setDark(!dark)} aria-label={dark ? 'Use light theme' : 'Use dark theme'}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button><a className="header-cta" href="#contact">Let’s talk <ArrowUpRight size={15} /></a><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button></div></header>
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
+})
+
+function Location() {
+  const [time, setTime] = useState(() => clock.format(new Date()))
+  useEffect(() => {
+    const timer = setInterval(() => setTime(clock.format(new Date())), 10000)
+    return () => clearInterval(timer)
+  }, [])
+  return <span className="location"><MapPin size={16} /> Kolkata, India <span>·</span> {time} IST</span>
 }
 
-function HeroConsole() { return <div className="hero-art" aria-label="A visual model of turning a human question into a reliable system and useful decision" role="img"><div className="console-haze" /><div className="hero-console"><div className="console-header"><span className="console-kicker">Applied intelligence</span><span className="console-index">01 / 03</span></div><div className="console-stage"><div className="console-line line-question" /><div className="console-line line-system" /><div className="signal signal-one" /><div className="signal signal-two" /><div className="console-card question-card"><span className="card-index">01</span><span className="card-label">Human question</span><strong>What is changing?</strong><small>natural language</small></div><div className="console-card system-card"><span className="card-index">02</span><span className="card-label">Reliable system</span><strong>Find the signal.</strong><small>data · logic · context</small></div><div className="console-card decision-card"><span className="card-index">03</span><span className="card-label">Useful decision</span><strong>Make it clear.</strong><small>insight with boundaries</small></div></div><div className="console-footer"><span>Python / SQL / LLM APIs</span><span>systems that people can trust</span></div></div></div> }
+function Hero({ dark }: { dark: boolean }) {
+  return <section className="hero wrap" aria-labelledby="name">
+    <div className="hero-copy">
+      <p className="eyebrow mono"><span /> Software Engineer</p>
+      <h1 id="name">Subarna<br />Sutradhar<span>.</span></h1>
+      <p className="intro">I build <strong>applied AI</strong> tools and <strong>enterprise software</strong> at Tata Consultancy Services.</p>
+      <div className="actions">
+        <a className="pill primary" href="#work">View work <ArrowDown /></a>
+        <Resume />
+      </div>
+    </div>
+    <div className="hero-meta"><Socials /><Location /></div>
+    <Sculpture dark={dark} />
+  </section>
+}
 
-function Hero() { return <section className="hero section-wrap" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow"><span className="status-dot" /> Software Engineer · Applied AI &amp; Enterprise Solutions</p><h1 id="hero-title">Engineering<br /><em>intelligence.</em><br />Building solutions.</h1><p className="hero-summary">I turn complex business problems into thoughtful software — from enterprise data workflows to AI-powered interfaces that make information easier to use.</p><div className="hero-actions"><a className="button button-primary" href="#work">Explore the work <ArrowUpRight size={16} /></a><a className="text-link" href="./assets/resume.pdf" download>Resume <ArrowUpRight size={15} /></a></div></div><HeroConsole /><div className="hero-foot"><span>Based in Kolkata, India</span><span className="scroll-cue"><span /> Scroll to explore</span><span>01 — 06</span></div></section> }
+export default function App() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  useEffect(() => {
+    const theme = dark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d0f14' : '#fafbfc')
+    try { localStorage.setItem('portfolio-theme', theme) } catch { /* Storage can be disabled. */ }
+  }, [dark])
 
-function Statement() { return <section className="statement section-wrap" id="about" aria-labelledby="statement-title"><p className="section-kicker">01 / The throughline</p><div className="statement-grid"><h2 id="statement-title">Good engineering makes complexity feel <em>simple.</em></h2><div><p>I work at the intersection of software, data and applied AI. My role is often to find the signal in a complicated requirement, understand the system around it, and build a path people can trust.</p><p>That might mean translating a dense business rule into a dbt model, modernising a legacy workflow, or shaping an LLM-powered experience around the right question.</p></div></div></section> }
+  useEffect(() => {
+    // The browser may look for a URL fragment before React mounts the sections.
+    const fragment = location.hash
+    const target = document.getElementById(fragment.slice(1))
+    if (target && !window.scrollY) {
+      document.fonts.ready.then(() => {
+        if (location.hash === fragment && !window.scrollY) target.scrollIntoView({ behavior: 'instant' })
+      })
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('entered')
+          observer.unobserve(entry.target)
+        }
+      }
+    }, { rootMargin: '0px 0px -4%' })
+    document.querySelectorAll('[data-reveal]').forEach(node => observer.observe(node))
+    return () => observer.disconnect()
+  }, [])
 
-function Approach() { return <section className="approach section-wrap" id="approach" aria-labelledby="approach-title"><div className="section-heading"><div><p className="section-kicker">03 / How I work</p><h2 id="approach-title">Curious first.<br /><em>Precise always.</em></h2></div></div><div className="principles"><div className="principle"><span>01</span><Sparkles size={21} /><h3>Understand the why</h3><p>Before choosing a tool, I look for the actual decision the system needs to support.</p></div><div className="principle"><span>02</span><Check size={21} /><h3>Make it trustworthy</h3><p>Validation, reconciliation and clear boundaries turn technical work into something people can rely on.</p></div><div className="principle"><span>03</span><BrainCircuit size={21} /><h3>Keep learning</h3><p>I stay close to the fundamentals while exploring where generative AI can create real leverage.</p></div></div></section> }
-
-function Credentials() { return <><section className="about-strip section-wrap"><div className="about-stat"><span>Currently</span><strong>Assistant System Engineer</strong><small>TCS · Nov 2025 — Present</small></div><div className="about-stat"><span>Before that</span><strong>Data Science Intern</strong><small>Glosity · 2023</small></div><div className="about-stat"><span>Foundation</span><strong>B.Tech, Computer Science</strong><small>KIIT · 2021 — 2025 · CGPA 8.71</small></div></section><section className="skills section-wrap" aria-labelledby="skills-title"><div className="section-heading"><div><p className="section-kicker">04 / The toolkit</p><h2 id="skills-title">Tools are useful.<br /><em>Thinking is essential.</em></h2></div></div><div className="skill-cloud"><span className="skill-large">Python</span><span>SQL</span><span className="skill-medium">Generative AI</span><span>Snowflake</span><span>dbt</span><span className="skill-large">LLM APIs</span><span>Streamlit</span><span>PostgreSQL</span><span>Dagster</span><span className="skill-medium">RAG</span><span>Pandas</span><span>FastAPI</span><span>Git</span><span>Docker</span></div></section><section className="credentials section-wrap" id="credentials" aria-labelledby="credentials-title"><div className="section-heading"><div><p className="section-kicker">05 / Credentials</p><h2 id="credentials-title">A foundation for<br /><em>the next question.</em></h2></div><p className="section-note">Selected education and learning milestones. Verification links will be added when confirmed.</p></div><div className="credential-list"><div className="credential-row"><span>2021 — 2025</span><strong>B.Tech Computer Science &amp; Engineering</strong><small>KIIT, Bhubaneswar · CGPA 8.71</small></div><div className="credential-row"><span>06 Dec 2026</span><strong>Claude Certified Associate — Foundations</strong><small>CCAO-F</small></div><div className="credential-row"><span>2023</span><strong>Machine Learning Specialization</strong><small>Coursera</small></div><div className="credential-row"><span>2022</span><strong>Google Data Analytics Specialization</strong><small>Coursera</small></div></div></section></> }
-
-function Contact() { return <section className="contact section-wrap" id="contact" aria-labelledby="contact-title"><div className="contact-inner"><p className="section-kicker">06 / Start a conversation</p><h2 id="contact-title">Have a complex problem?<br /><em>Let’s make it clearer.</em></h2><p>I’m open to conversations about applied AI, enterprise software and opportunities where thoughtful engineering can make a difference.</p><div className="contact-actions"><a className="button button-light" href="mailto:subarna04work@gmail.com">Email me <Mail size={16} /></a><a className="button button-ghost" href="https://www.linkedin.com/in/subarna-sutradhar-1b1101243" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={15} /></a></div></div></section> }
-
-function Footer() { return <footer className="site-footer section-wrap"><a className="wordmark" href="#top">SS<span>.</span></a><p>Designed and built with care by Subarna Sutradhar.</p><div className="footer-links"><a href="https://www.linkedin.com/in/subarna-sutradhar-1b1101243" target="_blank" rel="noreferrer" aria-label="LinkedIn"><ExternalLink size={17} /></a><a href="mailto:subarna04work@gmail.com" aria-label="Email"><Mail size={17} /></a><a href="#top" aria-label="Back to top"><ChevronDown className="rotate-up" size={17} /></a></div></footer> }
-
-function App() { const [dark, setDark] = useState(true); const [menuOpen, setMenuOpen] = useState(false); useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark]); return <div className="site-shell"><a className="skip-link" href="#top">Skip to content</a><Header dark={dark} menuOpen={menuOpen} setDark={setDark} setMenuOpen={setMenuOpen} /><main id="top" tabIndex={-1}><Hero /><Statement /><Work /><Approach /><Credentials /><Contact /></main><Footer /></div> }
-
-export default App
+  return <>
+    <a href="#top" className="skip">Skip to content</a>
+    <Header dark={dark} toggle={() => setDark(!dark)} />
+    <main id="top" tabIndex={-1}>
+      <Hero dark={dark} />
+      <Work />
+      <Profile />
+    </main>
+  </>
+}

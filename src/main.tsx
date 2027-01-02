@@ -1,18 +1,9 @@
-import { StrictMode, useEffect } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './AppV2'
+import '@fontsource/ibm-plex-mono/latin-500.css'
+import App from './App'
 import './styles.css'
 
-function AccessibilityBridge() {
-  useEffect(() => {
-    document.querySelectorAll('.wordmark').forEach(link => link.setAttribute('aria-label', 'SS. — Subarna Sutradhar home'))
-  }, [])
-  return null
-}
-
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-    <AccessibilityBridge />
-  </StrictMode>,
+  <StrictMode><App /></StrictMode>,
 )
