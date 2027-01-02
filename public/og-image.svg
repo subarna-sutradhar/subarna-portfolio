@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Subarna Sutradhar — Engineering intelligence</title>
+  <desc id="desc">Software Engineer focused on applied AI and enterprise solutions.</desc>
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="42%" r="68%"><stop offset="0" stop-color="#193b56" stop-opacity=".9"/><stop offset="1" stop-color="#08090b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="accent" x1="0" x2="1"><stop stop-color="#8fc8f3"/><stop offset="1" stop-color="#39779f"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#08090b"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g fill="none" stroke="#8fc8f3" stroke-opacity=".22"><path d="M760 115c180 25 260 125 175 238-85 112-260 138-349 44-88-94 1-229 174-282Z"/><path d="M702 170c85-92 241-53 273 61 33 114-63 245-181 224-117-20-177-163-92-285Z"/></g>
+  <circle cx="854" cy="315" r="92" fill="#122437" stroke="#8fc8f3" stroke-opacity=".5"/>
+  <circle cx="822" cy="282" r="13" fill="#8fc8f3"/><circle cx="912" cy="365" r="8" fill="#9cdec4"/><path d="M822 282 912 365" stroke="#8fc8f3" stroke-opacity=".6"/>
+  <text x="72" y="92" fill="#8fc8f3" font-family="Arial,Helvetica,sans-serif" font-size="20" letter-spacing="5">SS.</text>
+  <text x="72" y="270" fill="#f5f5f7" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="700" letter-spacing="-3">Engineering</text>
+  <text x="72" y="350" fill="url(#accent)" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="700" letter-spacing="-3">intelligence.</text>
+  <text x="72" y="424" fill="#f5f5f7" font-family="Arial,Helvetica,sans-serif" font-size="36" letter-spacing="-1">Subarna Sutradhar · Applied AI &amp; Enterprise Solutions</text>
+  <text x="72" y="548" fill="#929ba5" font-family="monospace" font-size="15" letter-spacing="2">SOFTWARE ENGINEER / KOLKATA, INDIA</text>
+</svg>
